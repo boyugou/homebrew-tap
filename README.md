@@ -1,4 +1,18 @@
-# Homebrew tap of Right Here
+# Homebrew tap
+
+## Lorvex
+
+[Lorvex](https://lorvex.app/) puts tasks, calendar events, habits and daily reviews together.
+It works offline on Apple silicon Macs running macOS 15 or later. iCloud sync is optional.
+
+```sh
+brew install --cask boyugou/tap/lorvex
+```
+
+The cask installs the signed and notarized app from [Lorvex releases](https://github.com/boyugou/lorvex/releases).
+[Report a Lorvex issue](https://github.com/boyugou/lorvex/issues).
+
+## Right Here
 
 [Right Here](https://github.com/boyugou/right-here) sends a folder or a Finder selection to terminals, editors and AI agents. It needs
 a Mac with Apple silicon and macOS 26 or later.
