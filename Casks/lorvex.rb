@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "lorvex" do
-  version "1.0.7,247"
-  sha256 "8f2ad514defc2f9cfe8f77af3ce666aa69be42ac3e3a8310fdc044ffe1e3482f"
+  version "1.0.7,248"
+  sha256 "b80506b58a6622738de29846eab6b1c0d82a07f8e73abb183684a7f1f4f878a4"
 
   url "https://github.com/boyugou/lorvex/releases/download/v#{version.csv.first}%2B#{version.csv.second}/Lorvex-macOS-arm64.dmg"
   name "Lorvex"
