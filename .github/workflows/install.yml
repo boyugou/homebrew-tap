@@ -38,13 +38,14 @@ jobs:
           brew uninstall --cask right-here
 
       - name: Hi Markdown
+        timeout-minutes: 5
         run: |
           brew install --cask boyugou/tap/hi-markdown
           spctl --assess --type execute -vv "/Applications/Hi Markdown.app"
           open "/Applications/Hi Markdown.app"
           sleep 20
           pgrep -lx HiMarkdown
-          osascript -e 'quit app "Hi Markdown"' || true
+          pkill -x HiMarkdown
           brew uninstall --cask hi-markdown
 
       - name: Style and audit
