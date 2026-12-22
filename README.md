@@ -12,6 +12,18 @@ brew install --cask boyugou/tap/lorvex
 The cask installs the signed and notarized app from [Lorvex releases](https://github.com/boyugou/lorvex/releases).
 [Report a Lorvex issue](https://github.com/boyugou/lorvex/issues).
 
+## Hi Markdown
+
+[Hi Markdown](https://boyugou.github.io/HiMarkdown/) is a Markdown editor where you edit directly on the formatted page.
+Your documents stay ordinary Markdown files. It runs on Apple silicon Macs with macOS 15 or later.
+
+```sh
+brew install --cask boyugou/tap/hi-markdown
+```
+
+The cask installs the signed and notarized app from [Hi Markdown releases](https://github.com/boyugou/HiMarkdown/releases).
+[Report a Hi Markdown issue](https://github.com/boyugou/HiMarkdown/issues).
+
 ## Right Here
 
 [Right Here](https://github.com/boyugou/right-here) sends a folder or a Finder selection to terminals, editors and AI agents. It needs
