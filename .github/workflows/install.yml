@@ -42,9 +42,14 @@ jobs:
         run: |
           brew install --cask boyugou/tap/hi-markdown
           spctl --assess --type execute -vv "/Applications/Hi Markdown.app"
+          # The first launch of a download waits for a person to confirm it.
+          xattr -dr com.apple.quarantine "/Applications/Hi Markdown.app"
           open "/Applications/Hi Markdown.app"
           sleep 20
           pgrep -lx HiMarkdown
+          # A responsive app spends this sample waiting for events.
+          sample HiMarkdown 2 -file /tmp/launch.txt > /dev/null
+          grep -m1 -A25 "Call graph" /tmp/launch.txt
           pkill -x HiMarkdown
           brew uninstall --cask hi-markdown
 
