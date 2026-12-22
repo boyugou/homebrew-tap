@@ -1,0 +1,43 @@
+name: Lorvex cask
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Casks/lorvex.rb
+      - .github/workflows/lorvex.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-26
+    timeout-minutes: 10
+    env:
+      HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Install Lorvex from the public tap
+        run: brew install --cask boyugou/tap/lorvex
+
+      - name: Check the installed version, signature and Gatekeeper assessment
+        run: |
+          set -euo pipefail
+          app=/Applications/Lorvex.app
+          info="$app/Contents/Info.plist"
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$info")
+          build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$info")
+          brew list --cask --versions lorvex | grep -Fx "lorvex $version,$build"
+          codesign --verify --deep --strict "$app"
+          spctl --assess --type execute --verbose "$app"
+          xcrun stapler validate "$app"
+
+      - name: Check the cask and upstream version
+        run: |
+          brew audit --cask boyugou/tap/lorvex
+          brew livecheck --cask boyugou/tap/lorvex
+
+      - name: Uninstall Lorvex
+        if: always()
+        run: brew uninstall --cask lorvex
