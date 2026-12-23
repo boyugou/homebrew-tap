@@ -2,8 +2,8 @@
 
 # script/publish_release.sh in boyugou/HiMarkdown writes the version and the checksum.
 cask "hi-markdown" do
-  version "0.1.49"
-  sha256 "8661a40fbcbe257349dba27a60aff6d8a1d7f5f7e20bf52f8768bc0014bb6ba3"
+  version "0.1.50"
+  sha256 "6cb75a818576808d26248f21b31bc4f25c048e058cfe4b28b075787590ac9cd6"
 
   url "https://github.com/boyugou/HiMarkdown/releases/download/v#{version}/Hi-Markdown-#{version}.dmg"
   name "Hi Markdown"
