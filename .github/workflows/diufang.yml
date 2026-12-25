@@ -22,5 +22,6 @@ jobs:
           codesign --verify --deep --strict "$app"
           xcrun stapler validate "$app"
           spctl --assess --type execute "$app"
-          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Diufang"
+          archs=$(lipo -archs "$app/Contents/MacOS/Diufang")
+          [[ " $archs " == *" arm64 "* && " $archs " == *" x86_64 "* ]]
           brew uninstall --cask diufang
