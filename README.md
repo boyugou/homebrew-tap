@@ -24,6 +24,18 @@ brew install --cask boyugou/tap/hi-markdown
 The cask installs the signed and notarized app from [Hi Markdown releases](https://github.com/boyugou/HiMarkdown/releases).
 [Report a Hi Markdown issue](https://github.com/boyugou/HiMarkdown/issues).
 
+## Diufang
+
+[Diufang](https://boyugou.github.io/diufang/en/) is a traditional board game from Guanzhong.
+Play offline against the computer or invite a friend. It runs on Intel and Apple silicon Macs with macOS 12 or later.
+
+```sh
+brew install --cask boyugou/tap/diufang
+```
+
+The cask installs the signed and notarized app from [Diufang releases](https://github.com/boyugou/diufang/releases).
+[Report a Diufang issue](https://github.com/boyugou/diufang/issues).
+
 ## Right Here
 
 [Right Here](https://github.com/boyugou/right-here) sends a folder or a Finder selection to terminals, editors and AI agents. It needs

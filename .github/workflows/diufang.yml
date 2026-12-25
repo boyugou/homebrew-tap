@@ -1,0 +1,26 @@
+name: Diufang cask
+on:
+  push:
+    branches: [main]
+    paths:
+      - Casks/diufang.rb
+      - .github/workflows/diufang.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - name: Install the public disk image and check the app
+        run: |
+          brew install --cask boyugou/tap/diufang
+          app=/Applications/Diufang.app
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute "$app"
+          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Diufang"
+          brew uninstall --cask diufang
