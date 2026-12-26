@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "diufang" do
-  version "1.1.0"
-  sha256 "0cc621415d0e568fc3a0d6c769d6d1d0df31a48975b1af48329fde7a399d5527"
+  version "1.4.0"
+  sha256 "7445b9a209495d32e9135f9ba8e0195ce2f3003e3bd0a84fed4ce06fcdafacd8"
 
   url "https://github.com/boyugou/diufang/releases/download/v#{version}/diufang.dmg"
   name "Diufang"
